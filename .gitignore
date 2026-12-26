@@ -54,6 +54,10 @@ data/logo.png
 data/audit.json
 data/invoices/
 
+# Migration leftovers (old instance + migrated data) – local only
+tests/BTCRechnung/
+tests/migrated-data/
+
 # Logs
 *.log
 
