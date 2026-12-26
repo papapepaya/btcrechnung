@@ -89,7 +89,7 @@ App startet weiterhin nicht (z. B. "Python.framework ist beschädigt")
        erneut freigeben. Im Terminal ausführen:
 
            rm -rf ~/BTCRechnung
-           tar -xzf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
+           tar -xf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
            xattr -cr ~/BTCRechnung
 
        Danach auf "BTCRechnung" doppelklicken.

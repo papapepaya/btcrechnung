@@ -47,7 +47,7 @@ Danach auf `BTCRechnung` doppelklicken. Der Browser öffnet sich unter `http://1
 
 ```bash
 rm -rf ~/BTCRechnung
-tar -xzf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
+tar -xf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
 xattr -cr ~/BTCRechnung
 ```
 
