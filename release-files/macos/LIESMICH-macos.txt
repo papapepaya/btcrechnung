@@ -67,6 +67,36 @@ Sie entfernt die Quarantäne automatisch und startet die App.
 
 
 ---------------------------------------------------------------------
+METHODE 3 – Die App "BTCRechnung.app": Dock & Autostart
+---------------------------------------------------------------------
+Im Ordner "BTCRechnung" liegt zusätzlich die echte App
+"BTCRechnung.app" (mit eigenem Icon). Sie verhält sich wie eine
+gewöhnliche Mac-App.
+
+Starten:
+  Doppelklick auf "BTCRechnung.app". Beim allerersten Start blockiert
+  macOS die App möglicherweise: einmal Rechtsklick -> "Öffnen" ->
+  im Dialog erneut "Öffnen". Danach startet sie per Doppelklick
+  dauerhaft. Der Browser öffnet sich unter http://127.0.0.1:8000.
+
+In den Dock legen:
+  "BTCRechnung.app" mit der Maus in den Dock ziehen. Ein Klick auf
+  das Dock-Icon startet die App (bzw. öffnet die Seite, falls sie
+  bereits läuft).
+
+Automatisch bei jeder Anmeldung starten:
+  Systemeinstellungen -> Allgemein -> Anmeldeobjekte (ggf. "Anmelde-
+  objekte & Erweiterungen") -> "+" -> "BTCRechnung.app" auswählen
+  (aus dem BTCRechnung-Ordner). Die App startet dann bei jeder
+  Anmeldung automatisch und der Browser öffnet sich selbst.
+
+Wichtig: "BTCRechnung.app" im BTCRechnung-Ordner lassen – sie findet
+dort die App-Dateien ("BTCRechnung" und "data") relativ zu sich
+selbst. Verschieben Sie den gesamten Ordner, funktioniert alles
+weiterhin.
+
+
+---------------------------------------------------------------------
 WENN EINE MELDUNG KOMMT
 ---------------------------------------------------------------------
 "Not enough arguments for option -c ... got 0"

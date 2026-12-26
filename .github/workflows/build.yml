@@ -119,6 +119,10 @@ jobs:
           mkdir -p dist/BTCRechnung/data
           touch dist/BTCRechnung/data/.gitkeep
 
+      - name: Create macOS app bundle (BTCRechnung.app)
+        run: |
+          bash scripts/make-mac-app.sh dist/BTCRechnung
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
