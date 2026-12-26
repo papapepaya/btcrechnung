@@ -28,6 +28,13 @@ echo "Erstelle data-Ordner..."
 mkdir -p "${RELEASE_DIR}/data"
 touch "${RELEASE_DIR}/data/.gitkeep"
 
+echo "Bundling macOS-Dateien (Launcher + Anleitung)..."
+if [ -f "${PROJECT_DIR}/release-files/macos/Start BTCRechnung.command" ]; then
+  cp "${PROJECT_DIR}/release-files/macos/Start BTCRechnung.command" "${RELEASE_DIR}/"
+  cp "${PROJECT_DIR}/release-files/macos/LIESMICH-macos.txt" "${RELEASE_DIR}/"
+  chmod +x "${RELEASE_DIR}/Start BTCRechnung.command"
+fi
+
 echo "Erstelle ZIP..."
 cd "${DIST_DIR}"
 zip -r "BTCRechnung-${VERSION}.zip" "BTCRechnung/" -x "*/__pycache__/*" -x "*/.DS_Store"

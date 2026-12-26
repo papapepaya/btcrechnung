@@ -114,6 +114,14 @@ jobs:
         run: |
           pyinstaller BTCRechnung.spec
 
+      - name: Bundle macOS extras (launcher + instructions)
+        run: |
+          cp "release-files/macos/Start BTCRechnung.command" dist/BTCRechnung/
+          cp release-files/macos/LIESMICH-macos.txt dist/BTCRechnung/
+          chmod +x "dist/BTCRechnung/Start BTCRechnung.command"
+          mkdir -p dist/BTCRechnung/data
+          touch dist/BTCRechnung/data/.gitkeep
+
       - name: Tarball build
         run: |
           tar -czf BTCRechnung-macos.tar.gz -C dist BTCRechnung

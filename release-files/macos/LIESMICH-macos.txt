@@ -1,0 +1,117 @@
+BTCRechnung – Installation und Start unter macOS
+=================================================
+
+Geeignet für Apple Silicon (M1/M2/M3/M4) und Intel-Macs.
+
+WICHTIG ZUM VERSTEHEN
+---------------------
+BTCRechnung ist eine Open-Source-App, die nicht von Apple signiert und
+notariert ist. deshalb markiert macOS beim Download aus dem Internet jede
+Datei mit einem "Quarantäne-Attribut" und Gatekeeper blockiert den ersten
+Doppelklick mit einer Meldung wie:
+
+    "Apple konnte nicht überprüfen, ob BTCRechnung frei von Malware ist"
+    oder
+    "Python.framework ist beschädigt."
+
+Das ist KEIN Fehler an der App – es ist der Sicherheitsmechanismus von
+macOS. Mit der unten beschriebenen einmaligen Freigabe startet sie.
+
+
+---------------------------------------------------------------------
+METHODE 1 – Einmalige Freigabe über das Terminal (zu 100 % zuverlässig)
+---------------------------------------------------------------------
+Schritt 1  Datei entpacken
+          Die geladene "BTCRechnung-macos.tar.gz" (oder .zip) per
+          Doppelklick entpacken. Es entsteht ein Ordner "BTCRechnung".
+
+Schritt 2  Terminal öffnen
+          Drücken Sie Cmd+Leertaste (Spotlight), tippen Sie "Terminal"
+          und drücken Sie Enter.
+
+Schritt 3  Freigabe-Befehl ausführen
+          Kopieren Sie diesen Befehl in das Terminal und drücken Sie
+          Enter. Falls der Ordner NICHT in "Downloads" liegt, den Pfad
+          anpassen:
+
+              xattr -cr ~/Downloads/BTCRechnung
+
+          Die Zeile führt kurz aus und meldet nichts – das ist korrekt.
+
+          Alternativ:  "xattr -cr "  tippen (mit Leerzeichen am Ende),
+          dann den Ordner "BTCRechnung" per Mouse-Drag in das
+          Terminal-Fenster ziehen und Enter drücken.
+
+Schritt 4  App starten
+          Doppelklicken Sie jetzt auf "BTCRechnung" (oder auf die Datei
+          "Start BTCRechnung.command"). Der Browser öffnet sich unter
+
+              http://127.0.0.1:8000
+
+          Beim allerersten Start werden Sie aufgefordert, ein Passwort
+          (mind. 8 Zeichen) zu vergeben.
+
+
+---------------------------------------------------------------------
+METHODE 2 – Doppelklick-Starter (Bequemlichkeit)
+---------------------------------------------------------------------
+Im Ordner "BTCRechnung" liegt die Datei "Start BTCRechnung.command".
+Sie entfernt die Quarantäne automatisch und startet die App.
+
+  * Funktioniert der Doppelklick nicht, weil macOS auch dieses Skript
+    blockiert: einmalig Methode 1, Schritt 3 ausführen. Danach klappt
+    der Doppelklick dauerhaft – auch für "Start BTCRechnung.command".
+
+  * Alternativ: Rechtsklick auf "Start BTCRechnung.command" ->
+    "Öffnen" -> im Dialog erneut "Öffnen".
+
+
+---------------------------------------------------------------------
+WENN EINE MELDUNG KOMMT
+---------------------------------------------------------------------
+"Not enough arguments for option -c ... got 0"
+    -> Der Befehl wurde ohne Pfad ausgeführt. Hängen Sie den
+       Ordnerpfad hinten an (siehe Methode 1, Schritt 3).
+
+"xattr: No such file: .../BTCRechnung/_internal/Python"
+    -> HARMLOS. Beim Entpacken wurden einige symlinks in
+       Python.framework nicht korrekt angelegt. Die wichtige Datei
+       (die ausführbare BTCRechnung) wurde trotzdem freigegeben und
+       die App startet normal. Einfach mit Schritt 4 weitermachen.
+
+"Apple konnte nicht überprüfen" / "Python.framework ist beschädigt"
+    -> Das Quarantäne-Attribut ist noch gesetzt. Methode 1, Schritt 3
+       noch einmal ausführen – und zwar für den GANZEN Ordner
+       "BTCRechnung" (nicht nur für die einzelne Datei).
+
+App startet weiterhin nicht (z. B. "Python.framework ist beschädigt")
+    -> Einmalig sauber per tar entpacken (tar erhält symlinks) und
+       erneut freigeben. Im Terminal ausführen:
+
+           rm -rf ~/BTCRechnung
+           tar -xzf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
+           xattr -cr ~/BTCRechnung
+
+       Danach auf "BTCRechnung" doppelklicken.
+
+"BTCRechnung ist beschädigt und kann nicht geöffnet werden"
+    -> Teil des Downloads evtl. beschädigt. Datei neu laden und
+       entpacken, dann Methode 1 wiederholen.
+
+
+---------------------------------------------------------------------
+HINWEISE
+---------------------------------------------------------------------
+* Beenden:  Das Terminal-Fenster schliessen oder Strg+C drücken.
+* Daten:    Alle Daten (Rechnungen, Kunden, Einstellungen) liegen im
+            Unterordner "data" neben der App. diesen Ordner sichern,
+            um Daten zu erhalten/zu übertragen.
+* OCR:      Für die Texterkennung auf Beleg-Fotos zusätzlich installieren:
+                brew install tesseract tesseract-lang
+* Bitcoin:  Für Zahlungen optional einen zpub-Key in den
+            Einstellungen hinterlegen (siehe docs/wallet-setup.md).
+* Port:     Standard ist 8000. Falls belegt, meldet die App einen Fehler.
+
+
+Support: https://github.com/papapepaya/btcrechnung
+Lizenz:  EUPL-1.2

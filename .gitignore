@@ -29,6 +29,7 @@ wheels/
 # Virtual Environment
 .venv/
 venv/
+.venv.old312/
 ENV/
 
 # Configuration & Secrets

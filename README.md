@@ -26,7 +26,40 @@
 4. Browser öffnet sich automatisch unter `http://127.0.0.1:8000`
 5. Passwort setzen → fertig
 
-Hinweis macOS: Beim ersten Start ggf. Rechtsklick → Öffnen (unsigniertes Binary). Für Beleg-OCR zusätzlich `brew install tesseract tesseract-lang`.
+**macOS – einmalige Freigabe (wichtig):**
+
+Das Binary ist nicht von Apple signiert/notariert. macOS markiert deshalb jede aus dem Internet geladene Datei mit einem „Quarantäne-Attribut", und Gatekeeper blockiert den ersten Doppelklick mit „**BTCRechnung nicht geöffnet** – Apple konnte nicht überprüfen …". Das ist **kein App-Fehler**, sondern der macOS-Sicherheitsmechanismus. Ein einziger Terminal-Befehl hebt die Blockade auf:
+
+Terminal öffnen (Cmd+Leertaste → „Terminal" → Enter) und diesen Befehl ausführen – **den Pfad anpassen**, falls der Ordner anderswo liegt (Standard beim Doppelklick-Entpacken ist `Downloads`):
+
+```bash
+xattr -cr ~/Downloads/BTCRechnung
+```
+
+Danach auf `BTCRechnung` doppelklicken. Der Browser öffnet sich unter `http://127.0.0.1:8000` (beim ersten Start: Passwort mit mind. 8 Zeichen vergeben).
+
+**Zwei harmlose Meldungen, die dabei erscheinen können:**
+
+- `Not enough arguments for option -c … got 0` → Der Befehl wurde **ohne Pfad** ausgeführt. Hinten den Ordnerpfad anhängen – oder `xattr -cr ` (mit leerzeichen am Ende) tippen und den Ordner `BTCRechnung` per Mouse-Drag in das Terminal-Fenster ziehen, dann Enter.
+- `xattr: No such file: …/BTCRechnung/_internal/Python` → Beim Entpacken wurden einige symlinks in `Python.framework` nicht korrekt angelegt. **Harmlos:** Die entscheidende Datei (die ausführbare `BTCRechnung`) wurde freigegeben und die App startet trotzdem.
+
+**Wenn die App trotzdem nicht startet** (z. B. „Python.framework ist beschädigt"): einmalig sauber per `tar` entpacken (erhält symlinks) und erneut freigeben:
+
+```bash
+rm -rf ~/BTCRechnung
+tar -xzf ~/Downloads/BTCRechnung-macos.tar.gz -C ~
+xattr -cr ~/BTCRechnung
+```
+
+**Alltag ab sofort:** Nach der einmaligen Freigabe genügt ein Doppelklick auf `Start BTCRechnung.command` – das Skript entfernt das Quarantäne-Attribut automatisch und startet die App.
+
+**Direkter Terminal-Start (Fallback):**
+```bash
+cd ~/BTCRechnung
+./BTCRechnung
+```
+
+Für Beleg-OCR zusätzlich: `brew install tesseract tesseract-lang`
 
 ### Aus dem Quellcode (Linux / macOS)
 

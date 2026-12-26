@@ -2,7 +2,12 @@
 cd "$(dirname "$0")"
 source .venv/bin/activate
 
-LOCAL_IP=$(hostname -I | awk '{print $1}')
+# Lokale IP ermitteln (Linux: hostname -I, macOS: ipconfig getifaddr)
+LOCAL_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+if [ -z "$LOCAL_IP" ]; then
+  LOCAL_IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null)
+fi
+[ -z "$LOCAL_IP" ] && LOCAL_IP="localhost"
 
 echo ""
 echo "=== BTCRechnung ==="
