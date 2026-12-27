@@ -2,7 +2,7 @@
 import os
 import subprocess
 
-FALLBACK_VERSION = "1.6.3"
+FALLBACK_VERSION = "1.6.4"
 
 
 def get_version() -> str:
