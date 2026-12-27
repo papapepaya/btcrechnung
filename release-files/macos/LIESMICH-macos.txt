@@ -44,9 +44,8 @@ Schritt 3  Freigabe-Befehl ausführen
 
 Schritt 4  App starten
           Doppelklicken Sie jetzt auf "BTCRechnung" (oder auf die Datei
-          "Start BTCRechnung.command"). Der Browser öffnet sich unter
-
-              http://127.0.0.1:8000
+          "Start BTCRechnung.command"). Die App öffnet sich in einem
+          eigenen Fenster.
 
           Beim allerersten Start werden Sie aufgefordert, ein Passwort
           (mind. 8 Zeichen) zu vergeben.
@@ -77,18 +76,18 @@ Starten:
   Doppelklick auf "BTCRechnung.app". Beim allerersten Start blockiert
   macOS die App möglicherweise: einmal Rechtsklick -> "Öffnen" ->
   im Dialog erneut "Öffnen". Danach startet sie per Doppelklick
-  dauerhaft. Der Browser öffnet sich unter http://127.0.0.1:8000.
+  dauerhaft. Die App öffnet sich in einem eigenen Fenster.
 
 In den Dock legen:
   "BTCRechnung.app" mit der Maus in den Dock ziehen. Ein Klick auf
-  das Dock-Icon startet die App (bzw. öffnet die Seite, falls sie
-  bereits läuft).
+  das Dock-Icon startet die App (bzw. holt das offene Fenster hervor,
+  falls die App bereits läuft).
 
 Automatisch bei jeder Anmeldung starten:
   Systemeinstellungen -> Allgemein -> Anmeldeobjekte (ggf. "Anmelde-
   objekte & Erweiterungen") -> "+" -> "BTCRechnung.app" auswählen
   (aus dem BTCRechnung-Ordner). Die App startet dann bei jeder
-  Anmeldung automatisch und der Browser öffnet sich selbst.
+  Anmeldung automatisch und die App öffnet sich selbst.
 
 Wichtig: "BTCRechnung.app" im BTCRechnung-Ordner lassen – sie findet
 dort die App-Dateien ("BTCRechnung" und "data") relativ zu sich
@@ -132,7 +131,8 @@ App startet weiterhin nicht (z. B. "Python.framework ist beschädigt")
 ---------------------------------------------------------------------
 HINWEISE
 ---------------------------------------------------------------------
-* Beenden:  Das Terminal-Fenster schliessen oder Strg+C drücken.
+* Beenden:  Das App-Fenster schliessen (alternativ das Terminal-
+            Fenster schliessen oder Strg+C drücken).
 * Daten:    Alle Daten (Rechnungen, Kunden, Einstellungen) liegen im
             Unterordner "data" neben der App. diesen Ordner sichern,
             um Daten zu erhalten/zu übertragen.

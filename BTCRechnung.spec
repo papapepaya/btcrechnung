@@ -75,6 +75,10 @@ a = Analysis(
         'app.ocr',
         'pytesseract',
         'cryptography.hazmat.primitives.asymmetric.ed25519',
+        # pywebview (nativen Fenster, macOS) – Backend + pyobjc werden
+        # über webview.platforms.cocoa statisch mitgezogen
+        'webview',
+        'webview.platforms.cocoa',
     ] + xhtml2pdf_hidden + reportlab_hidden + lxml_hidden + bip_utils_hidden + facturx_hidden,
     hookspath=[],
     hooksconfig={},

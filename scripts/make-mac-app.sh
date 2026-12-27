@@ -64,7 +64,12 @@ LAUNCHER
 chmod +x "$APP/Contents/MacOS/BTCRechnung"
 
 # ---- Info.plist ----
-cat > "$APP/Contents/Info.plist" <<'PLIST'
+# Version aus dem git-Tag bestimmen (in CI vorhanden), sonst Fallback.
+APP_VERSION="$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')"
+case "$APP_VERSION" in
+  ''|*[!0-9.]*) APP_VERSION="1.6.4" ;;
+esac
+cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -75,8 +80,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>CFBundleExecutable</key>        <string>BTCRechnung</string>
     <key>CFBundleIconFile</key>          <string>AppIcon</string>
     <key>CFBundlePackageType</key>       <string>APPL</string>
-    <key>CFBundleVersion</key>           <string>1.6.2</string>
-    <key>CFBundleShortVersionString</key><string>1.6.2</string>
+    <key>CFBundleVersion</key>           <string>$APP_VERSION</string>
+    <key>CFBundleShortVersionString</key><string>$APP_VERSION</string>
     <key>LSMinimumSystemVersion</key>    <string>11.0</string>
     <key>NSHighResolutionCapable</key>   <true/>
 </dict>
@@ -110,7 +115,7 @@ echo " Nächste Schritte:"
 echo "   1) Dock:       BTCRechnung.app aus diesem Ordner in den Dock ziehen."
 echo "   2) Autostart:   Systemeinstellungen -> Allgemein -> Anmeldeobjekte"
 echo "                    ->  '+'  -> BTCRechnung.app auswählen."
-echo "   3) Start:       Auf das Dock-Icon klicken (Browser öffnet sich)."
+echo "   3) Start:       Auf das Dock-Icon klicken (die App öffnet sich in einem eigenen Fenster)."
 echo ""
 echo " Hinweis: Beim ersten Start fragt macOS evtl. nach einem unbekannten"
 echo "          Entwickler. Einmal Rechtsklick -> 'Öffnen' bestätigen."

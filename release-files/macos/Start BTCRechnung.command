@@ -22,11 +22,9 @@ xattr -cr . 2>/dev/null
 
 echo ""
 echo "  BTCRechnung wird gestartet ..."
-echo "  Der Browser öffnet sich in wenigen Sekunden unter:"
+echo "  Die App öffnet sich in wenigen Sekunden in einem eigenen Fenster."
 echo ""
-echo "      http://127.0.0.1:8000"
-echo ""
-echo "  Dieses Fenster geöffnet lassen. Zum Beenden: Strg+C"
+echo "  Dieses Terminal-Fenster geöffnet lassen. Zum Beenden: Strg+C"
 echo "  ------------------------------------------------------"
 echo ""
 
