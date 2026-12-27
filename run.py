@@ -47,6 +47,13 @@ def _show_ui(server_thread: threading.Thread) -> None:
     """App in einem nativen Fenster zeigen; Fallback: Standard-Browser."""
     try:
         import webview
+        # Downloads erlauben: <a download> öffnet dann den macOS-Speicher-Dialog
+        # (Standard: Downloads-Ordner). Ohne diese Einstellung werden PDFe in der
+        # App nur navigiert statt heruntergeladen (Sackgasse).
+        try:
+            webview.settings['ALLOW_DOWNLOADS'] = True
+        except Exception:
+            pass
         webview.create_window(
             "BTCRechnung",
             URL,

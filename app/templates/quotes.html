@@ -69,9 +69,9 @@
                 {% else %}<span class="badge badge-unpaid">Offen</span>{% endif %}
             </td>
             <td style="white-space:nowrap;text-align:right;">
-                <a href="/quotes/{{ q.id }}/pdf" class="btn btn-sm btn-secondary" target="_blank">PDF</a>
+                <a href="/pdf/quote/{{ q.id }}" class="btn btn-sm btn-secondary">PDF</a>
                 {% if q.status == 'offen' %}
-                <form method="POST" action="/quotes/{{ q.id }}/convert" style="display:inline">
+                <form method="POST" action="/quotes/{{ q.id }}/convert" class="convertForm" style="display:inline">
                     <input type="hidden" name="_csrf" value="{{ csrf_token }}">
                     <button type="submit" class="btn btn-sm btn-primary">→ Rechnung</button>
                 </form>
@@ -95,6 +95,39 @@ document.getElementById('quoteForm').addEventListener('submit', function() {
     var desc = this.querySelector('[name="item_desc"]').value || 'Leistung';
     var price = (this.querySelector('[name="item_price"]').value || '0').replace(',', '.');
     document.getElementById('quoteItemsJson').value = JSON.stringify([{description: desc, quantity: 1, unit_price: parseFloat(price) || 0, vat_rate: 0}]);
+});
+
+// Angebot -> Rechnung per fetch statt nativem POST: das Free-Limit (402)
+// erscheint dann als Dialog statt als rohes JSON in der App.
+document.querySelectorAll('form.convertForm').forEach(function(form) {
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var btn = form.querySelector('button');
+        var csrfEl = form.querySelector('[name="_csrf"]');
+        var csrf = csrfEl ? csrfEl.value : '';
+        btn.disabled = true;
+        try {
+            var resp = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new URLSearchParams({ _csrf: csrf })
+            });
+            var data = {};
+            try { data = await resp.json(); } catch (e2) {}
+            if (resp.ok) {
+                if (data.invoice) { window.location.href = '/pdf/invoice/' + encodeURIComponent(data.invoice); }
+                else { window.location.href = '/income'; }
+            } else if (resp.status === 402) {
+                alert('Free-Limit erreicht (3 Rechnungen/Monat).\nUpgrade auf Basic oder Pro für unbegrenzte Rechnungen.');
+            } else {
+                alert('Fehler: ' + (data.detail || 'Unbekannter Fehler'));
+            }
+        } catch (err) {
+            alert('Fehler: ' + err.message);
+        } finally {
+            btn.disabled = false;
+        }
+    });
 });
 </script>
 {% endblock %}

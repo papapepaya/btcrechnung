@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ doc_title }}{% endblock %}
+{% block content %}
+<div class="pv-bar">
+    <span class="pv-name">{{ doc_title }}</span>
+    <button class="btn btn-secondary" onclick="history.back()">← Zurück</button>
+    <a class="btn btn-primary" href="{{ pdf_url }}" download="{{ filename }}">💾 Speichern</a>
+</div>
+<iframe class="pv-frame" src="{{ pdf_url }}" title="{{ doc_title }}"></iframe>
+<style>
+    .pv-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .pv-name { margin-right: auto; color: var(--text-muted); font-size: 0.9rem; }
+    .pv-frame { width: 100%; height: calc(100vh - 178px); min-height: 420px;
+                border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+</style>
+{% endblock %}

@@ -101,7 +101,6 @@
     <h1>Rechnung erstellen <span>{% if next_invoice_no %}· Nr. {{ next_invoice_no }} (Vorschau){% endif %}</span></h1>
     <div style="display: flex; gap: 8px;">
         <button type="button" class="btn btn-secondary" id="previewBtn">Vorschau</button>
-        <button type="button" class="btn btn-secondary" id="draftBtn">Entwurf speichern</button>
         <button type="submit" form="invoiceForm" class="btn btn-primary" id="submitBtn">PDF erstellen</button>
     </div>
 </div>
@@ -357,11 +356,20 @@
                 throw new Error(err.detail || 'Unbekannter Fehler');
             }
 
+            // Rechnung wurde erstellt + gespeichert -> in den In-App-Viewer
+            // (anzeigen, zurück, speichern, drucken) statt totem Blob-Download.
+            const cd = resp.headers.get('content-disposition') || '';
+            const m = cd.match(/filename=Rechnung_(.+)\.pdf/);
+            if (m) {
+                window.location.href = '/pdf/invoice/' + encodeURIComponent(m[1]);
+                return;
+            }
+            // Fallback: direkt herunterladen
             const blob = await resp.blob();
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = resp.headers.get('content-disposition')?.match(/filename=(.+)/)?.[1] || 'Rechnung.pdf';
+            a.download = 'Rechnung.pdf';
             a.click();
             URL.revokeObjectURL(url);
 
@@ -416,25 +424,7 @@
                 throw new Error(err.detail || 'Unbekannter Fehler');
             }
             const blob = await resp.blob();
-            window.open(URL.createObjectURL(blob), '_blank');
-        } catch (err) {
-            error.textContent = 'Fehler: ' + err.message;
-            error.classList.add('active');
-        }
-    });
-
-    document.getElementById('draftBtn').addEventListener('click', async () => {
-        const error = document.getElementById('errorMsg');
-        try {
-            const fd = new FormData();
-            fd.append('data', JSON.stringify(collectPayload(null, true)));
-            const csrf = document.querySelector('input[name="_csrf"]');
-            if (csrf) fd.append('_csrf', csrf.value);
-            const resp = await fetch('/drafts/save', { method: 'POST', body: fd });
-            if (!resp.ok) throw new Error('Speichern fehlgeschlagen');
-            error.textContent = 'Entwurf gespeichert.';
-            error.classList.add('active');
-            setTimeout(() => error.classList.remove('active'), 2500);
+            pvShowPreview(URL.createObjectURL(blob));
         } catch (err) {
             error.textContent = 'Fehler: ' + err.message;
             error.classList.add('active');
@@ -545,5 +535,37 @@
             dl.innerHTML = list.map(c => `<option value="${c.name.replace(/"/g, '&quot;')}">`).join('');
         } catch (err) {}
     });
+</script>
+
+<!-- PDF-Vorschau-Modal: bleibt in der App, das Formular bleibt erhalten -->
+<div id="pvModal" class="pv-modal" style="display:none;" onclick="if(event.target===this)pvClosePreview()">
+    <div class="pv-modal-box">
+        <div class="pv-modal-bar">
+            <strong>Vorschau</strong>
+            <a id="pvModalSave" class="btn btn-sm btn-primary" href="#" download="Vorschau.pdf" style="margin-left:auto;">💾 Speichern</a>
+            <button class="btn btn-sm btn-secondary" onclick="pvClosePreview()">✕ Schließen</button>
+        </div>
+        <iframe id="pvModalFrame" class="pv-modal-frame" src="about:blank"></iframe>
+    </div>
+</div>
+<style>
+    .pv-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; padding: 24px; }
+    .pv-modal-box { background: var(--bg-card); border-radius: var(--radius-lg); height: 100%;
+                    display: flex; flex-direction: column; overflow: hidden;
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+    .pv-modal-bar { display: flex; gap: 10px; align-items: center; padding: 12px 16px;
+                    border-bottom: 1px solid var(--border); }
+    .pv-modal-frame { flex: 1; border: none; width: 100%; background: #fff; }
+</style>
+<script>
+    function pvShowPreview(url) {
+        document.getElementById('pvModalFrame').src = url;
+        document.getElementById('pvModalSave').href = url;
+        document.getElementById('pvModal').style.display = 'block';
+    }
+    function pvClosePreview() {
+        document.getElementById('pvModal').style.display = 'none';
+        document.getElementById('pvModalFrame').src = 'about:blank';
+    }
 </script>
 {% endblock %}

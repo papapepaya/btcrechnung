@@ -58,7 +58,7 @@
             </td>
             <td style="text-align: right;">
                 {% if inv.get("invoice_filename") %}
-                <a href="/income/{{ inv.id }}/pdf" class="btn btn-sm btn-secondary" target="_blank">PDF</a>
+                <a href="/pdf/invoice/{{ inv.id }}" class="btn btn-sm btn-secondary">PDF</a>
                 {% endif %}
                 {% if inv.get("status") != "storniert" %}
                 {% if not inv.payment_received %}
@@ -68,7 +68,7 @@
                     <input type="hidden" name="_csrf" value="{{ csrf_token }}">
                     <button type="submit" class="btn btn-sm btn-secondary">Mahnen</button>
                 </form>
-                <a href="/income/{{ inv.id }}/mahnung" class="btn btn-sm btn-secondary" target="_blank">Mahn-PDF</a>
+                <a href="/pdf/mahnung/{{ inv.id }}" class="btn btn-sm btn-secondary">Mahn-PDF</a>
                 {% endif %}
                 {% else %}
                 <a href="/income/{{ inv.id }}/paid" class="btn btn-sm btn-secondary">Bearbeiten</a>

@@ -1577,6 +1577,31 @@ async def serve_invoice_pdf(invoice_id: str):
 
 
 # ---------------------------------------------------------------------------
+# PDF-Viewer (in-App: anzeigen, zurück, speichern, drucken)
+# ---------------------------------------------------------------------------
+
+PDF_VIEWER_KINDS = {
+    "quote":   lambda d: (f"/quotes/{d}/pdf",     "Angebot",  f"Angebot_{d}.pdf",  "quotes"),
+    "invoice": lambda d: (f"/income/{d}/pdf",     "Rechnung", f"Rechnung_{d}.pdf", "income"),
+    "mahnung": lambda d: (f"/income/{d}/mahnung", "Mahnung",  f"Mahnung_{d}.pdf",  "income"),
+}
+
+
+@app.get("/pdf/{kind}/{doc_id}")
+async def pdf_viewer_page(request: Request, kind: str, doc_id: str):
+    """In-App-PDF-Viewer: Dokument anzeigen, zurück, speichern, drucken –
+    ohne externen Browser (der kein Session-Cookie teilt => doppelte Anmeldung)."""
+    spec = PDF_VIEWER_KINDS.get(kind)
+    if not spec:
+        raise HTTPException(status_code=404, detail="Unbekannter Dokumenttyp")
+    pdf_url, label, filename, active = spec(doc_id)
+    return templates.TemplateResponse("pdf_viewer.html", {
+        "request": request, "active_page": active,
+        "pdf_url": pdf_url, "doc_title": f"{label} {doc_id}", "filename": filename,
+    })
+
+
+# ---------------------------------------------------------------------------
 # Endpoints – EÜR
 # ---------------------------------------------------------------------------
 
